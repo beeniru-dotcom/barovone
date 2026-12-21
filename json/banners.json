@@ -1,0 +1,128 @@
+{
+  "topPromos": [
+    {
+      "id": "promo-1",
+      "title": "<류수영의 평생 레시피>",
+      "subtitle": "(사은품) 자주 주방용품 3종 랜덤발송",
+      "image": "./img/promo-1.png",
+      "detail": "요리 베스트셀러 <류수영의 평생 레시피> 구매 시 따뜻한 집밥을 완성하는 자주(JAJU) 주방용품 3종 중 1종을 랜덤 발송해 드립니다."
+    },
+    {
+      "id": "promo-2",
+      "title": "<자연의 것들은 그저 자란다> 문장엽서 증정 이",
+      "subtitle": "(사은품) 문장엽서",
+      "image": "./img/promo-2.png",
+      "detail": "자연과 사유의 기록 <자연의 것들은 그저 자란다> 구매 고객님께 책 속 아름다운 문장이 담긴 문장엽서를 증정합니다."
+    },
+    {
+      "id": "promo-3",
+      "title": "<절대 나가지마, 문 열어>",
+      "subtitle": "(사은품) 절대 나가지마 스티커 2종",
+      "image": "./img/promo-3.png",
+      "detail": "신간 그림책 <절대 나가지마, 문 열어> 구매 시 귀여운 일러스트 스티커 2종 세트를 함께 보내드립니다."
+    },
+    {
+      "id": "promo-4",
+      "title": "백앤아×고고프렌즈 국",
+      "subtitle": "(사은품) 국어별동대 키캡 키링",
+      "image": "./img/promo-4.png",
+      "detail": "어린이 인기 시리즈 <백앤아×고고프렌즈 국어별동대> 구매 시 한정판 키캡 키링을 증정합니다."
+    },
+    {
+      "id": "promo-5",
+      "title": "<웨일폴>출간 기념 한정 포토 카드 증정 이벤트",
+      "subtitle": "(사은품)웨일폴 포토카드",
+      "image": "./img/promo-5.png",
+      "detail": "화제의 신간 <웨일폴> 출간 기념 초판 한정 특별 포토카드를 증정합니다."
+    }
+  ],
+  "heroSlides": [
+    {
+      "id": "hero-1",
+      "headlineLine1": "바로보네 작가의 서랍",
+      "headlineLine2": "일러스트레이터 김완 KW",
+      "subtitle": "바로보네 굿즈마켓",
+      "bg": "#6CA2DE",
+      "textColor": "#FFFFFF",
+      "subColor": "#EBF4FF",
+      "displayIndex": "4/14",
+      "image": "./img/hero-1.png",
+      "ctaTarget": "#curation-section"
+    },
+    {
+      "id": "hero-2",
+      "headlineLine1": "바로보네 독자의 책장",
+      "headlineLine2": "바로 읽는 사람들",
+      "subtitle": "책읽고 남겨주신 진짜 이야기",
+      "bg": "#0A0A0A",
+      "textColor": "#FFFFFF",
+      "subColor": "#D1D5DB",
+      "displayIndex": "10/14",
+      "image": "./img/hero-2.png",
+      "ctaTarget": "#baro-seojae"
+    }
+  ],
+  "bookstoreSpotlight": {
+    "totalCount": 456,
+    "countLabel": "함께 하는 서점",
+    "featured": {
+      "nameLine1": "애지愛智",
+      "nameLine2": "",
+      "location": "서울 성동구",
+      "image": "./img/bookstore-aeji.png",
+      "description": "창밖 노란 은행나무가 비치는 아늑한 공간에서 인문·문학·그림책을 천천히 읽고 사유할 수 있는 서울 성동구의 독립서점 애지(愛智)입니다.",
+      "hours": "화–일 12:00 ~ 20:00 (월요일 휴무)",
+      "address": "서울 성동구 서울숲길 인근"
+    },
+    "directory": [
+      {
+        "id": "shop-1",
+        "name": "애지愛智",
+        "region": "서울 성동구",
+        "specialty": "인문 · 문학 · 그림책 · 독서모임",
+        "hours": "12:00 - 20:00 (월 휴무)",
+        "pickup": true
+      },
+      {
+        "id": "shop-2",
+        "name": "빈칸놀이터 고덕핵심",
+        "region": "서울 강동구",
+        "specialty": "그림책 · 에세이 · 문화공간",
+        "hours": "11:00 - 20:00 (월 휴무)",
+        "pickup": true
+      },
+      {
+        "id": "shop-3",
+        "name": "연남 책방 산책",
+        "region": "서울 마포구",
+        "specialty": "독립출판 · 문학 · 시집",
+        "hours": "12:00 - 21:00",
+        "pickup": true
+      },
+      {
+        "id": "shop-4",
+        "name": "파주 지혜의 작은서재",
+        "region": "경기 파주시",
+        "specialty": "인문 · 철학 · 예술도서",
+        "hours": "10:00 - 19:00",
+        "pickup": true
+      },
+      {
+        "id": "shop-5",
+        "name": "해운대 파도서점",
+        "region": "부산 해운대구",
+        "specialty": "여행 · 바다 에세이 · 사진집",
+        "hours": "11:00 - 20:00",
+        "pickup": true
+      },
+      {
+        "id": "shop-6",
+        "name": "제주 돌담책방",
+        "region": "제주 제주시",
+        "specialty": "자연 · 생태 · 독립잡지",
+        "hours": "10:30 - 18:30 (수 휴무)",
+        "pickup": false
+      }
+    ]
+  }
+}

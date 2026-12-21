@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>바로보네 (BAROVONE) - 동네서점과 함께하는 온라인 서점</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <div class="utility-bar__left">
+          <div class="util-tab-group">
+            <button type="button" class="util-tab util-tab--primary" data-action="open-bookstores">서점찾기</button>
+            <button type="button" class="util-tab util-tab--mid" data-action="open-bookstores">GoWith_서점</button>
+            <button type="button" class="util-tab util-tab--light" data-action="open-partner">GoWith_기업</button>
+          </div>
+          <button type="button" class="util-link" data-action="open-partner">바로보네 제휴 안내</button>
+        </div>
+        <div class="utility-bar__right">
+          <button type="button" class="npay-promo" data-action="open-promo-pay">
+            <span class="npay-promo__badge">N</span>
+            <span><strong>pay</strong>로 결제하면 최대 <strong>4,000원</strong> 혜택!</span>
+          </button>
+          <nav class="util-auth" aria-label="회원 메뉴">
+            <button type="button" class="util-link" data-action="open-auth" data-mode="login">로그인</button>
+            <button type="button" class="util-link" data-action="open-auth" data-mode="signup">회원가입</button>
+            <button type="button" class="util-link" data-action="scroll-footer">고객센터</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-top">
+        <a href="#top" class="brand-logo" aria-label="바로보네 홈">
+          <img src="./img/logo-barovone.svg" alt="" width="34" height="34" class="brand-logo__mark" />
+          <span class="brand-logo__text">바로보네</span>
+        </a>
+        <div class="search-wrap" id="search-wrap">
+          <form class="search-form" id="search-form" role="search">
+            <label for="search-input" class="sr-only">도서, 저자, 출판사 검색</label>
+            <input type="search" id="search-input" class="search-input" placeholder="미리크리스마스! 유아동 특가 추천 도서 만나보기" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="검색">🔍</button>
+          </form>
+          <div class="search-dropdown" id="search-dropdown" hidden></div>
+        </div>
+      </div>
+
+      <div class="gnb-row">
+        <div class="container gnb-row__inner">
+          <div class="gnb-left">
+            <button type="button" class="icon-btn gnb-menu-btn" id="category-toggle-btn" aria-label="전체 카테고리">☰</button>
+            <nav class="gnb-nav" aria-label="주요 메뉴">
+              <a href="#bestseller-section" class="gnb-link">베스트셀러</a>
+              <a href="#new-books-section" class="gnb-link">새로나온책</a>
+              <a href="#top-promos-section" class="gnb-link">이벤트</a>
+              <a href="#curation-section" class="gnb-link">테마추천</a>
+              <a href="#local-bookstore" class="gnb-link">바로보네서점</a>
+              <a href="#archive-section" class="gnb-link">특가</a>
+              <a href="#baro-seojae" class="gnb-link gnb-link--new">바로서재 <span class="gnb-new-mark">N</span></a>
+            </nav>
+          </div>
+          <div class="gnb-actions">
+            <button type="button" class="icon-btn gnb-action-btn" id="wishlist-open-btn" aria-label="찜한 도서">♡<span class="action-badge action-badge--muted" id="wishlist-count" hidden>0</span></button>
+            <button type="button" class="icon-btn gnb-action-btn" id="cart-open-btn" aria-label="장바구니">🛒<span class="action-badge" id="cart-count">0</span></button>
+          </div>
+        </div>
+        <div class="category-panel" id="category-panel" hidden>
+          <div class="container category-panel__inner">
+            <div class="category-panel__header">
+              <strong>도서 분야별 보기</strong>
+              <button type="button" class="text-link" id="category-reset-btn">전체 도서 보기</button>
+            </div>
+            <div class="category-panel__grid" id="category-list"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="top-promos" id="top-promos-section"><div class="container"><div class="top-promos__grid" id="top-promos-grid"></div></div></section>
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-carousel" id="hero-carousel">
+            <div class="hero-stage" id="hero-stage"></div>
+            <button type="button" class="hero-nav-arrow hero-nav-arrow--prev" id="hero-prev">&lsaquo;</button>
+            <button type="button" class="hero-nav-arrow hero-nav-arrow--next" id="hero-next">&rsaquo;</button>
+            <div class="hero-controls">
+              <button type="button" class="hero-ctrl-btn" id="hero-pause-btn"><span id="hero-pause-icon">||</span></button>
+              <span class="hero-counter tabular" id="hero-counter">4/14</span>
+              <button type="button" class="hero-all-btn" id="hero-all-btn">전체보기 +</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section today-section" id="today-book-section">
+        <div class="container today-wrapper">
+          <button type="button" class="circle-arrow circle-arrow--left" id="today-prev">&lsaquo;</button>
+          <div class="today-layout">
+            <div class="section-sidebar"><h2 class="section-title section-title--blue">오늘의 책</h2></div>
+            <div class="today-featured" id="today-featured"></div>
+            <div class="today-thumbs" id="today-thumbs"></div>
+          </div>
+          <button type="button" class="circle-arrow circle-arrow--right" id="today-next">&rsaquo;</button>
+        </div>
+      </section>
+      <section class="section" id="bestseller-section">
+        <div class="container split-section">
+          <aside class="section-sidebar">
+            <h2 class="section-title">베스트셀러</h2>
+            <p class="section-desc">어떤 책을 많이 읽을까?</p>
+            <button type="button" class="more-link" data-action="show-all-bestsellers">전체보기 &rsaquo;</button>
+          </aside>
+          <div class="bestseller-grid" id="bestseller-grid"></div>
+        </div>
+      </section>
+      <section class="section" id="new-books-section">
+        <div class="container split-section new-books-wrap">
+          <aside class="section-sidebar">
+            <h2 class="section-title">새로나온책</h2>
+            <p class="section-desc">새로 나온 책 뭐가 있지?</p>
+            <button type="button" class="more-link" data-action="show-all-newbooks">전체보기 &rsaquo;</button>
+          </aside>
+          <div class="carousel-area">
+            <div class="new-books-grid" id="new-books-grid"></div>
+            <button type="button" class="circle-arrow circle-arrow--float-left" id="newbooks-prev" hidden>&lsaquo;</button>
+            <button type="button" class="circle-arrow circle-arrow--float-right" id="newbooks-next">&rsaquo;</button>
+          </div>
+        </div>
+      </section>
+      <section class="local-bookstore-band" id="local-bookstore"><div class="container local-bookstore-grid" id="local-bookstore-content"></div></section>
+      <section class="section" id="curation-section">
+        <div class="container split-section">
+          <aside class="section-sidebar">
+            <h2 class="section-title">이런 책은<br />어떠세요?</h2>
+            <p class="section-desc">취향과 순간에 맞춰 엄선한<br />바로보네 북 큐레이션</p>
+            <button type="button" class="more-link" data-action="open-all-curations">전체보기 &rsaquo;</button>
+          </aside>
+          <div class="curation-grid" id="curation-grid"></div>
+        </div>
+      </section>
+      <section class="seojae-band" id="baro-seojae">
+        <div class="container split-section seojae-split">
+          <aside class="section-sidebar">
+            <span class="section-kicker">바로서재</span>
+            <h2 class="section-title">기록으로 남기는<br />오늘의 문장</h2>
+            <p class="section-desc">최근 공유된 독서 기록을<br />확인해 보세요</p>
+            <button type="button" class="more-link" data-action="open-write-quote">더 많은 문장 발견하기 &rsaquo;</button>
+          </aside>
+          <div class="seojae-track" id="seojae-track"></div>
+        </div>
+      </section>
+      <section class="section archive-section" id="archive-section">
+        <div class="container">
+          <div class="centered-header">
+            <h2 class="section-title section-title--center">지금, 바로보네<br />북 아카이브</h2>
+            <p class="section-desc">태그별로 모아보는 다양한 북 콘텐츠</p>
+          </div>
+          <div class="archive-tags" id="archive-tags" role="tablist"></div>
+        </div>
+        <div class="archive-strip-wrap"><div class="archive-grid" id="archive-grid"></div></div>
+      </section>
+      <section class="section cardstory-section" id="cardstory-section">
+        <div class="container">
+          <div class="centered-header">
+            <h2 class="section-title section-title--center">카드스토리</h2>
+            <p class="section-desc">카드스토리로 책을 읽어 보세요!</p>
+          </div>
+          <div class="cardstory-grid" id="cardstory-grid"></div>
+        </div>
+      </section>
+      <section class="notice-section" id="notice-section">
+        <div class="container notice-layout">
+          <div class="notice-sidebar">
+            <h2 class="notice-title">공지사항</h2>
+            <button type="button" class="more-link" data-action="open-all-notices">전체보기 &rsaquo;</button>
+          </div>
+          <div class="notice-list" id="notice-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <div class="footer-brand">BAROVONE</div>
+          <address class="footer-address">
+            <p><span>(주)웅진북센</span><span class="sep">|</span><span>대표: 이정훈</span><span class="sep">|</span><span>주소: [10881]경기도 파주시 문발로 77</span></p>
+            <p><span>사업자등록번호: 128-81-22320</span><span class="sep">|</span><span>통신판매업신고번호: 제2014-경기파주-5439호</span></p>
+          </address>
+          <p class="footer-copy">Copyright&copy; (주)웅진북센 All Right Reserved.</p>
+        </div>
+        <div class="footer-right">
+          <div class="cs-box"><span class="cs-label">고객센터</span><a href="tel:031-955-2848" class="cs-phone tabular">031-955-2848</a></div>
+          <p class="cs-hours">AM 09:00 ~ PM 18:00(점심 12:00 ~ 13:00) 토, 일 및 공휴일 휴무</p>
+        </div>
+      </div>
+    </footer>
+
+    <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="맨 위로 이동">&uarr;</button>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden>
+      <aside class="drawer" id="side-drawer" role="dialog" aria-modal="true">
+        <div class="drawer__header"><h3 id="drawer-title">장바구니</h3><button type="button" class="icon-btn" id="drawer-close-btn">&times;</button></div>
+        <div class="drawer__body" id="drawer-body"></div>
+        <div class="drawer__footer" id="drawer-footer"></div>
+      </aside>
+    </div>
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="modal" id="app-modal" role="dialog" aria-modal="true">
+        <div class="modal__header"><h3 id="modal-title">상세 정보</h3><button type="button" class="icon-btn" id="modal-close-btn">&times;</button></div>
+        <div class="modal__body" id="modal-body"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script defer src="./js/app.js"></script>
+  </body>
+</html>
